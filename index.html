@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home Base Test</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+  :root { --bg:#fafaf8; --fg:#1d1d1b; --muted:#6b6b66; --line:#deded8; --card:#fff; --accent:#2f5d50; --ok:#1e7a3c; --bad:#b3261e; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:17px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  main { max-width:560px; margin:0 auto; padding:16px 16px 48px; }
+  h1 { font-size:22px; margin:8px 0 4px; }
+  h2 { font-size:18px; margin:0 0 10px; }
+  section { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px; margin:14px 0; }
+  button { display:block; width:100%; min-height:52px; margin:8px 0; border:0; border-radius:12px; background:var(--accent); color:#fff; font-size:17px; font-weight:600; cursor:pointer; }
+  button.secondary { background:#e9ece8; color:var(--fg); }
+  button:disabled { opacity:.55; cursor:default; }
+  input, textarea { width:100%; min-height:52px; padding:12px; border:1px solid var(--line); border-radius:12px; font:inherit; background:#fff; }
+  textarea { min-height:84px; resize:vertical; }
+  .status { min-height:24px; color:var(--muted); font-size:15px; margin:4px 0; word-wrap:break-word; }
+  .status.ok { color:var(--ok); } .status.bad { color:var(--bad); }
+  .tabs { display:flex; gap:6px; }
+  .tabs button { flex:1; margin:0; min-height:48px; font-size:15px; background:#e9ece8; color:var(--fg); }
+  .tabs button[aria-selected="true"] { background:var(--accent); color:#fff; }
+  ul { list-style:none; margin:10px 0 0; padding:0; }
+  li.note { border-top:1px solid var(--line); padding:10px 2px; }
+  li.note .meta { color:var(--muted); font-size:13px; }
+  li.check { border-top:1px solid var(--line); padding:10px 2px; font-size:15px; }
+  .mark { font-weight:700; }
+  .mark.ok { color:var(--ok); } .mark.bad { color:var(--bad); }
+  .hidden { display:none !important; }
+  a { color:var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Home Base Test</h1>
+  <p class="status" id="whoami" data-testid="whoami" aria-live="polite">Signed in as: nobody</p>
+
+  <!-- Sign in -->
+  <section id="signin-panel" data-testid="signin-panel" aria-label="Sign in">
+    <h2>Sign in</h2>
+    <label for="signin-email">Email address</label>
+    <input id="signin-email" data-testid="signin-email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com">
+    <button id="btn-send-link" data-testid="btn-send-link" aria-label="Send sign-in link">Send sign-in link</button>
+    <p class="status" id="signin-status" data-testid="signin-status" aria-live="polite">Sign-in status: waiting for an email address</p>
+  </section>
+
+  <div id="app" class="hidden">
+    <!-- Notes -->
+    <section aria-label="Notes">
+      <div class="tabs" role="tablist">
+        <button role="tab" id="tab-mine" data-testid="tab-mine" aria-selected="true">My space</button>
+        <button role="tab" id="tab-shared" data-testid="tab-shared" aria-selected="false">Shared</button>
+        <button role="tab" id="tab-other" data-testid="tab-other" aria-selected="false">Other space</button>
+      </div>
+      <label for="note-body" style="display:block;margin-top:12px">New note in <span id="current-space-label">my space</span></label>
+      <textarea id="note-body" data-testid="note-body" placeholder="Type a note (test data only)"></textarea>
+      <button id="btn-add-note" data-testid="btn-add-note" aria-label="Add note">Add note</button>
+      <p class="status" id="note-status" data-testid="note-status" aria-live="polite">Note status: ready</p>
+      <p class="status" id="notes-count" data-testid="notes-count">Notes shown: 0</p>
+      <ul id="notes-list" data-testid="notes-list" aria-label="Notes list"></ul>
+    </section>
+
+    <!-- Run Claude now -->
+    <section aria-label="Run Claude now">
+      <h2>Run Claude now</h2>
+      <label for="run-text">Optional text for Claude</label>
+      <textarea id="run-text" data-testid="run-text" placeholder="Optional. Include the word EMAIL to test Gmail."></textarea>
+      <button id="btn-run-claude" data-testid="btn-run-claude" aria-label="Run Claude now">Run Claude now</button>
+      <p class="status" id="run-status" data-testid="run-status" aria-live="polite">Run status: idle</p>
+      <p class="status" id="run-session" data-testid="run-session">Session link: none</p>
+      <p class="status" id="last-success" data-testid="last-success">Last successful run: never</p>
+    </section>
+
+    <!-- Backup and alert -->
+    <section aria-label="Backup and alert">
+      <h2>Backup and alert</h2>
+      <button id="btn-backup" data-testid="btn-backup" class="secondary" aria-label="Back up now">Back up now</button>
+      <p class="status" id="backup-status" data-testid="backup-status" aria-live="polite">Backup status: not run</p>
+      <button id="btn-alert" data-testid="btn-alert" class="secondary" aria-label="Send me a test alert">Send me a test alert</button>
+      <p class="status" id="alert-status" data-testid="alert-status" aria-live="polite">Alert status: not sent</p>
+    </section>
+
+    <!-- Checks -->
+    <section aria-label="Checks">
+      <h2>Checks</h2>
+      <button id="btn-run-checks" data-testid="btn-run-checks" aria-label="Run all checks">Run all checks</button>
+      <p class="status" id="checks-status" data-testid="checks-status" aria-live="polite">Checks status: not run</p>
+      <ul id="checks-list" data-testid="checks-list" aria-label="Checks list"></ul>
+    </section>
+
+    <button id="btn-sign-out" data-testid="btn-sign-out" class="secondary" aria-label="Sign out">Sign out</button>
+  </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
+<script>
+// Public values only. The publishable key is meant to be in web pages; Row Level Security protects the data.
+const SUPABASE_URL = "https://acwxccmuiorqsxhhftex.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_a2POPclyq0Oa-iGyU-sBxw_w_hA0SWm";
+const RUN_TIMEOUT_MIN = 15;
+
+const sb = supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+const $ = (id) => document.getElementById(id);
+const NAMES = { hussain: "Hussain", zainab: "Zainab" };
+let me = null;          // 'hussain' | 'zainab'
+let space = null;       // current tab's space
+let channel = null;
+
+function setStatus(id, text, kind) {
+  const el = $(id);
+  el.textContent = text;
+  el.className = "status" + (kind ? " " + kind : "");
+}
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+function when(t) { return new Date(t).toLocaleString(); }
+function other(p) { return p === "hussain" ? "zainab" : "hussain"; }
+
+// ---------- sign in ----------
+$("btn-send-link").onclick = async () => {
+  const email = $("signin-email").value.trim().toLowerCase();
+  if (!email) return setStatus("signin-status", "Sign-in status: type your email address first", "bad");
+  $("btn-send-link").disabled = true;
+  setStatus("signin-status", "Sign-in status: sending link...");
+  const { error } = await sb.auth.signInWithOtp({
+    email,
+    options: { emailRedirectTo: location.origin + location.pathname },
+  });
+  $("btn-send-link").disabled = false;
+  if (error) setStatus("signin-status", "Sign-in status: refused - " + error.message, "bad");
+  else setStatus("signin-status", "Sign-in status: link sent to " + email + ". Open it in this browser.", "ok");
+};
+
+$("btn-sign-out").onclick = async () => { await sb.auth.signOut(); location.reload(); };
+
+sb.auth.onAuthStateChange((_event, session) => { start(session); });
+
+async function start(session) {
+  if (!session) {
+    me = null;
+    $("signin-panel").classList.remove("hidden");
+    $("app").classList.add("hidden");
+    setStatus("whoami", "Signed in as: nobody");
+    return;
+  }
+  if (me) return; // already started
+  const { data, error } = await sb.rpc("my_person");
+  if (error || !data) {
+    setStatus("whoami", "Signed in as: " + session.user.email + " - not on the allow-list", "bad");
+    return;
+  }
+  me = data;
+  setStatus("whoami", "Signed in as: " + NAMES[me] + " (" + session.user.email + ")", "ok");
+  $("signin-panel").classList.add("hidden");
+  $("app").classList.remove("hidden");
+  $("tab-other").textContent = NAMES[other(me)] + "'s space";
+  selectTab("mine");
+  subscribe();
+  refreshRun();
+  refreshChecks();
+  setInterval(refreshRun, 5000);
+}
+
+// ---------- notes ----------
+function selectTab(which) {
+  space = which === "mine" ? me : which === "shared" ? "shared" : other(me);
+  for (const t of ["mine", "shared", "other"]) $("tab-" + t).setAttribute("aria-selected", String(t === which));
+  $("current-space-label").textContent = which === "mine" ? "my space" : which === "shared" ? "the shared space" : NAMES[other(me)] + "'s space";
+  loadNotes();
+}
+$("tab-mine").onclick = () => selectTab("mine");
+$("tab-shared").onclick = () => selectTab("shared");
+$("tab-other").onclick = () => selectTab("other");
+
+async function loadNotes() {
+  const { data, error } = await sb.from("notes").select("id, created_at, author, body, space")
+    .eq("space", space).order("created_at", { ascending: false }).limit(200);
+  if (error) return setStatus("note-status", "Note status: could not load - " + error.message, "bad");
+  $("notes-list").innerHTML = data.map((n) =>
+    '<li class="note" data-note-id="' + n.id + '"><div>' + esc(n.body) + '</div>' +
+    '<div class="meta">#' + n.id + " by " + esc(n.author) + " at " + when(n.created_at) + "</div></li>").join("");
+  $("notes-count").textContent = "Notes shown: " + data.length + " (space: " + space + ")";
+}
+
+$("btn-add-note").onclick = async () => {
+  const body = $("note-body").value.trim();
+  if (!body) return setStatus("note-status", "Note status: type something first", "bad");
+  $("btn-add-note").disabled = true;
+  const { error } = await sb.from("notes").insert({ author: NAMES[me], body, space });
+  $("btn-add-note").disabled = false;
+  if (error) return setStatus("note-status", "Note status: failed - " + error.message, "bad");
+  $("note-body").value = "";
+  setStatus("note-status", "Note status: added to " + space + " at " + new Date().toLocaleTimeString(), "ok");
+};
+
+// Live updates (debounced so 100 notes at once cause one refresh)
+let timer = null;
+function soon(fn) { clearTimeout(timer); timer = setTimeout(fn, 400); }
+function subscribe() {
+  channel = sb.channel("home-base")
+    .on("postgres_changes", { event: "*", schema: "public", table: "notes" }, () => soon(() => { loadNotes(); refreshRun(); }))
+    .on("postgres_changes", { event: "*", schema: "public", table: "checks" }, () => soon(refreshChecks))
+    .on("postgres_changes", { event: "*", schema: "public", table: "fire_log" }, () => soon(refreshRun))
+    .subscribe();
+}
+
+// ---------- run Claude now ----------
+async function callFn(name, body) {
+  const { data: { session } } = await sb.auth.getSession();
+  const res = await fetch(SUPABASE_URL + "/functions/v1/" + name, {
+    method: "POST",
+    headers: { "authorization": "Bearer " + session.access_token, "apikey": SUPABASE_PUBLISHABLE_KEY, "content-type": "application/json" },
+    body: JSON.stringify(body || {}),
+  });
+  const out = await res.json().catch(() => ({ ok: false, error: "HTTP " + res.status }));
+  return out;
+}
+
+$("btn-run-claude").onclick = async () => {
+  $("btn-run-claude").disabled = true;
+  setStatus("run-status", "Run status: sending request...");
+  const out = await callFn("fire", { text: $("run-text").value.trim() });
+  $("btn-run-claude").disabled = false;
+  if (out.locked) return setStatus("run-status", "Run status: refused - " + out.error, "bad");
+  if (!out.ok) return setStatus("run-status", "Run status: failed - " + out.error, "bad");
+  $("run-text").value = "";
+  refreshRun();
+};
+
+async function refreshRun() {
+  if (!me) return;
+  const [fl, done] = await Promise.all([
+    sb.from("fire_log").select("fired_at, ok, detail, session_url").eq("person", me).order("fired_at", { ascending: false }).limit(1),
+    sb.from("notes").select("created_at").eq("author", "Claude routine").order("created_at", { ascending: false }).limit(1),
+  ]);
+  const lastDone = done.data && done.data[0] ? done.data[0].created_at : null;
+  $("last-success").textContent = "Last successful run: " + (lastDone ? when(lastDone) : "never");
+  const f = fl.data && fl.data[0];
+  if (!f) return setStatus("run-status", "Run status: idle");
+  $("run-session").innerHTML = f.session_url
+    ? 'Session link: <a id="run-session-link" data-testid="run-session-link" href="' + esc(f.session_url) + '" target="_blank" rel="noopener">open the Claude session</a>'
+    : "Session link: none";
+  const age = (Date.now() - new Date(f.fired_at).getTime()) / 1000;
+  if (f.ok === false) return setStatus("run-status", "Run status: failed - " + (f.detail || "unknown reason"), "bad");
+  if (f.ok === null) return setStatus("run-status", "Run status: requested (waiting for Claude to accept)");
+  if (lastDone && new Date(lastDone) > new Date(f.fired_at)) return setStatus("run-status", "Run status: done - the run added its note at " + when(lastDone), "ok");
+  if (age > RUN_TIMEOUT_MIN * 60) return setStatus("run-status", "Run status: failed - no note from the run within " + RUN_TIMEOUT_MIN + " minutes", "bad");
+  if (age < 20) return setStatus("run-status", "Run status: requested at " + when(f.fired_at));
+  setStatus("run-status", "Run status: running (requested " + Math.round(age) + " seconds ago)");
+}
+
+// ---------- backup ----------
+$("btn-backup").onclick = async () => {
+  setStatus("backup-status", "Backup status: collecting notes...");
+  const notes = [];
+  for (let from = 0; ; from += 1000) {
+    const { data, error } = await sb.from("notes").select("id, created_at, author, body, space").order("id").range(from, from + 999);
+    if (error) return setStatus("backup-status", "Backup status: failed - " + error.message, "bad");
+    notes.push(...data);
+    if (data.length < 1000) break;
+  }
+  const doc = { exported_at: new Date().toISOString(), count: notes.length, notes };
+  const blob = new Blob([JSON.stringify(doc, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "home-base-test-backup-" + doc.exported_at.slice(0, 19).replace(/[:T]/g, "-") + ".json";
+  document.body.appendChild(a); a.click(); a.remove();
+  setStatus("backup-status", "Backup status: downloaded " + notes.length + " notes as " + a.download, "ok");
+};
+
+// ---------- alert ----------
+$("btn-alert").onclick = async () => {
+  $("btn-alert").disabled = true;
+  setStatus("alert-status", "Alert status: sending...");
+  const out = await callFn("alert");
+  $("btn-alert").disabled = false;
+  if (out.ok) setStatus("alert-status", "Alert status: sent to " + out.to + " at " + when(out.sent_at), "ok");
+  else setStatus("alert-status", "Alert status: failed - " + out.error, "bad");
+};
+
+// ---------- checks ----------
+$("btn-run-checks").onclick = async () => {
+  $("btn-run-checks").disabled = true;
+  setStatus("checks-status", "Checks status: running (about 10 seconds)...");
+  const out = await callFn("selfcheck");
+  $("btn-run-checks").disabled = false;
+  if (!out.results) return setStatus("checks-status", "Checks status: failed - " + out.error, "bad");
+  const passed = out.results.filter((r) => r.passed).length;
+  setStatus("checks-status", "Checks status: " + passed + " of " + out.results.length + " passed at " + when(out.ran_at), passed === out.results.length ? "ok" : "bad");
+  refreshChecks();
+};
+
+async function refreshChecks() {
+  const { data, error } = await sb.from("checks").select("ran_at, name, passed, detail, ms").order("ran_at", { ascending: false }).limit(100);
+  if (error || !data) return;
+  const latest = {};
+  for (const c of data) if (!(c.name in latest)) latest[c.name] = c;
+  const rows = Object.values(latest).sort((a, b) => a.name.localeCompare(b.name));
+  $("checks-list").innerHTML = rows.map((c) =>
+    '<li class="check" data-check-name="' + esc(c.name) + '" data-check-passed="' + c.passed + '">' +
+    '<span class="mark ' + (c.passed ? "ok" : "bad") + '">' + (c.passed ? "PASS &#10003;" : "FAIL &#10007;") + "</span> " +
+    esc(c.name) + " - " + c.ms + " ms<br><span class=\"meta\">" + esc(c.detail || "") + " (" + when(c.ran_at) + ")</span></li>").join("");
+}
+</script>
+</body>
+</html>
