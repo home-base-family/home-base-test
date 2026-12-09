@@ -34,7 +34,7 @@ Read this first in any new session. Updated at the end of every stage.
 1. Zainab's half done 2026-12-09: connector (note 'Zainab connected'), her scheduled task + secrets, page sign-in, Run Claude now with EMAIL (notes 315/316), test alert reported received. Run all checks: 6 of 6.
 2. Back up now (download) not yet pressed.
 3. README written (2026-12-09); keep its test table up to date.
-4. Not yet tested: T2 (first daily run 14:36), T4-T6 Duet, T8 phone, T9 Mac run, T12 Drive backup, Back up now download, T7 Zainab viewing Hussain's space.
+4. All tests passed (2026-12-09) except T5 (Duet check-in note pending; asked 13:58) and T6 (only if T5 fails). T4 was run on Hussain's Duet. T9 was a live Mac session, not a scheduled Mac task.
 
 ## Known problems / lessons
 - Pasting the key into Claude's "Request headers" value box failed (Claude sent 9 characters). Typing the key by hand worked. Tell Zainab to type hers.

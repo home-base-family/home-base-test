@@ -136,17 +136,17 @@ Do these in order. Each one is permanent.
 |---|---|---|---|
 | T0 | **Run all checks** on the page | Every line green | Passed: 6 of 6 green (2026-12-09, 1:47 PM) |
 | T1 | Claude chat uses the connector | Lists notes, adds one | Passed for Hussain and Zainab (ping and add note) |
-| T2 | A scheduled Claude run uses the connector with nobody there | A note appears from the run | Daily 2:36 PM run set up; not yet checked |
+| T2 | A scheduled Claude run uses the connector with nobody there | A note appears from the run | Passed: Hussain's daily run added note #320 at 2:36 PM with nobody there |
 | T3 | **Run Claude now** | A note within about 2 minutes; page shows running, then done | Passed for Hussain and Zainab |
-| T4 | Duet uses the connector in a live chat | Duet adds a note | Not yet tested |
-| T5 | Duet's own check-in uses the connector | A note at its next check-in (a fail is expected) | Not yet tested |
-| T6 | Only if T5 fails: a Google Sheet bridge for Duet | A row Duet wrote shows up as a note | Not built |
-| T7 | Hussain writes to his space and Zainab sees it | Both true | Both connected and writing to their own spaces; Zainab seeing Hussain's space not yet confirmed by her |
-| T8 | The page on a phone, one thumb | Add a note and press a button without zooming | Not yet tested |
-| T9 | A run tied to a Mac uses the connector and the Mac | Notes whether WhatsApp Web is signed in | Not yet tested |
+| T4 | Duet uses the connector in a live chat | Duet adds a note | Passed on Hussain's Duet: added "Duet live test" (#319) and listed the 3 newest notes correctly. Zainab's Duet was out of usage |
+| T5 | Duet's own check-in uses the connector | A note at its next check-in (a fail is expected) | Asked at 1:58 PM; no check-in note as of 2:42 PM. Pending |
+| T6 | Only if T5 fails: a Google Sheet bridge for Duet | A row Duet wrote shows up as a note | Not built (only needed if T5 fails) |
+| T7 | Hussain writes to his space and Zainab sees it | Both true | Passed: Zainab's laptop showed Hussain's 3 notes in Hussain's space |
+| T8 | The page on a phone, one thumb | Add a note and press a button without zooming | Passed: no sideways scroll at 390 px wide, all buttons at least 44 px tall, note added; scrolls easily on Hussain's phone |
+| T9 | A run tied to a Mac uses the connector and the Mac | Notes whether WhatsApp Web is signed in | Passed on Hussain's Mac (live session, not scheduled): note #318, WhatsApp Web not signed in, no messages read |
 | T10 | A button run uses Gmail and the connector | A note "newest email read", no content | Passed for Hussain and Zainab |
 | T11 | 100 added and 500 listed through the connector | Both in one call each | Passed inside Run all checks (under 1 second) |
-| T12 | Backup to Google Drive, restore, counts match | Counts match | Export/restore counts match inside Run all checks; the Drive step is not tested |
+| T12 | Backup to Google Drive, restore, counts match | Counts match | Passed: exported 13 notes through the connector, saved to Hussain's Google Drive, read back and loaded 13 into the restore table. Back up now downloaded the same 13 notes |
 | T13 | The app emails without Claude | The alert is in the inbox | Passed for Hussain; Zainab's reported arrived (2026-12-09) |
 
 ---
