@@ -132,22 +132,22 @@ Do these in order. Each one is permanent.
 
 ## The tests (T0–T13)
 
-| # | Test | Pass means | Status (Hussain, 2026-12-09) |
+| # | Test | Pass means | Status (2026-12-09) |
 |---|---|---|---|
-| T0 | **Run all checks** on the page | Every line green | 5 of 6 green. Line 6 waits for Zainab's run address and token |
-| T1 | Claude chat uses the connector | Lists notes, adds one | Passed for Hussain (ping and add note) |
+| T0 | **Run all checks** on the page | Every line green | Passed: 6 of 6 green (2026-12-09, 1:47 PM) |
+| T1 | Claude chat uses the connector | Lists notes, adds one | Passed for Hussain and Zainab (ping and add note) |
 | T2 | A scheduled Claude run uses the connector with nobody there | A note appears from the run | Daily 2:36 PM run set up; not yet checked |
-| T3 | **Run Claude now** | A note within about 2 minutes; page shows running, then done | Passed for Hussain |
+| T3 | **Run Claude now** | A note within about 2 minutes; page shows running, then done | Passed for Hussain and Zainab |
 | T4 | Duet uses the connector in a live chat | Duet adds a note | Not yet tested |
 | T5 | Duet's own check-in uses the connector | A note at its next check-in (a fail is expected) | Not yet tested |
 | T6 | Only if T5 fails: a Google Sheet bridge for Duet | A row Duet wrote shows up as a note | Not built |
-| T7 | Hussain writes to his space and Zainab sees it | Both true | Hussain's half done; Zainab to confirm |
+| T7 | Hussain writes to his space and Zainab sees it | Both true | Both connected and writing to their own spaces; Zainab seeing Hussain's space not yet confirmed by her |
 | T8 | The page on a phone, one thumb | Add a note and press a button without zooming | Not yet tested |
 | T9 | A run tied to a Mac uses the connector and the Mac | Notes whether WhatsApp Web is signed in | Not yet tested |
-| T10 | A button run uses Gmail and the connector | A note "newest email read", no content | Passed for Hussain |
+| T10 | A button run uses Gmail and the connector | A note "newest email read", no content | Passed for Hussain and Zainab |
 | T11 | 100 added and 500 listed through the connector | Both in one call each | Passed inside Run all checks (under 1 second) |
 | T12 | Backup to Google Drive, restore, counts match | Counts match | Export/restore counts match inside Run all checks; the Drive step is not tested |
-| T13 | The app emails without Claude | The alert is in the inbox | Passed for Hussain. Domain verified so Zainab's will send too; she confirms it arrives |
+| T13 | The app emails without Claude | The alert is in the inbox | Passed for Hussain; Zainab's reported arrived (2026-12-09) |
 
 ---
 

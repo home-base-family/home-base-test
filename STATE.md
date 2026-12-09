@@ -3,7 +3,7 @@
 Read this first in any new session. Updated at the end of every stage.
 
 ## What exists
-- Supabase organization "Home Base Family" (Free plan), owned by Hussain's Supabase login "hussaink-lab". Zainab not invited yet.
+- Supabase organization "Home Base Family" (Free plan), owned by Hussain's Supabase login "hussaink-lab". Zainab is an Owner (accepted 2026-12-09).
 - Supabase project `home-base-test`, ref `acwxccmuiorqsxhhftex`, region Americas (West US / Oregon).
 - Database (layer 1), from `supabase/migrations/001_init.sql`, run in the SQL editor:
   - tables `notes`, `notes_restore_test`, `checks`, `fire_log`, `allowed_users`
@@ -16,7 +16,7 @@ Read this first in any new session. Updated at the end of every stage.
 - Edge Function secrets: `MCP_KEY_HUSSAIN`, `MCP_KEY_ZAINAB` (20 characters each), `RESEND_API_KEY`; all kept in 1Password.
 - Allow-list rows (in the database only): hussain and zainab, one Gmail address each.
 - Resend account (free, Hussain's). Domain hussainkamani.com verified 2026-12-09 (Bluehost DNS: CNAME send, CNAME rsend, TXT resend._domainkey; DMARC not added). Secret ALERT_FROM = Home Base Test <alerts@hussainkamani.com>.
-- GitHub organization `home-base-family` (owner: hussaink-lab; Zainab not invited yet), public repo `home-base-test`, files uploaded through the web (no git push; local history stays private).
+- GitHub organization `home-base-family` (owner: hussaink-lab; Zainab (zsozzer-max) is an Owner, accepted 2026-12-09), public repo `home-base-test`, files uploaded through the web (no git push; local history stays private).
 - The page, live on GitHub Pages: https://home-base-family.github.io/home-base-test/ (Supabase Site URL and redirect URL set to it).
 - `index.html`: the page. Uses the project URL and the publishable key, both public by design.
 - Hussain's claude.ai custom connector "Home Base Test" with header `x-api-key`.
@@ -31,10 +31,10 @@ Read this first in any new session. Updated at the end of every stage.
 - T1 (partial, Hussain): claude.ai chat called ping and add_note; note #1 "Hussain connected" in space hussain, verified in the database.
 
 ## What is next
-1. Zainab's half: her connector key, her own scheduled task + token (ROUTINE_URL_ZAINAB / ROUTINE_TOKEN_ZAINAB), sign in once. Check 6 stays red until then.
+1. Zainab's half done 2026-12-09: connector (note 'Zainab connected'), her scheduled task + secrets, page sign-in, Run Claude now with EMAIL (notes 315/316), test alert reported received. Run all checks: 6 of 6.
 2. Back up now (download) not yet pressed.
 3. README written (2026-12-09); keep its test table up to date.
-4. Zainab: confirm her test alert arrives (T13).
+4. Not yet tested: T2 (first daily run 14:36), T4-T6 Duet, T8 phone, T9 Mac run, T12 Drive backup, Back up now download, T7 Zainab viewing Hussain's space.
 
 ## Known problems / lessons
 - Pasting the key into Claude's "Request headers" value box failed (Claude sent 9 characters). Typing the key by hand worked. Tell Zainab to type hers.
