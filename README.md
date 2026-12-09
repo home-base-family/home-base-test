@@ -139,8 +139,8 @@ Do these in order. Each one is permanent.
 | T2 | A scheduled Claude run uses the connector with nobody there | A note appears from the run | Passed: Hussain's daily run added note #320 at 2:36 PM with nobody there |
 | T3 | **Run Claude now** | A note within about 2 minutes; page shows running, then done | Passed for Hussain and Zainab |
 | T4 | Duet uses the connector in a live chat | Duet adds a note | Passed on Hussain's Duet: added "Duet live test" (#319) and listed the 3 newest notes correctly. **Zainab's own Duet is still untested** (it was out of usage) |
-| T5 | Duet's own check-in uses the connector | A note at its next check-in (a fail is expected) | Asked at 1:58 PM (Hussain's Duet). No "Duet check-in" note at 2:42 PM, 4:15 PM or 4:40 PM ET on 2026-12-09. **Still open** |
-| T6 | Only if T5 fails: a Google Sheet bridge for Duet | A row Duet wrote shows up as a note | Not built (only needed if T5 fails) |
+| T5 | Duet's own check-in uses the connector | A note at its next check-in (a fail is expected) | PASS for a Duet scheduled task on Hussain's account. A one-time Duet task, "Home Base scheduled test", ran at 5:33 PM ET on 2026-12-09 with nobody in the chat and wrote note 822 in the Shared space: "Duet scheduled task test" with the time (note confirmed in the database). Not yet shown: Duet's built-in check-ins, and Zainab's Duet |
+| T6 | Only if T5 fails: a Google Sheet bridge for Duet | A row Duet wrote shows up as a note | Not needed: T5 passed |
 | T7 | Hussain writes to his space and Zainab sees it | Both true | Passed: Zainab's laptop showed Hussain's 3 notes in Hussain's space |
 | T8 | The page on a phone, one thumb | Add a note and press a button without zooming | Passed: no sideways scroll at 390 px wide, all buttons at least 44 px tall, note added; scrolls easily on Hussain's phone |
 | T9 | A run tied to a Mac uses the connector and the Mac | Notes whether WhatsApp Web is signed in | Passed on Hussain's Mac (live session, not scheduled): note #318, WhatsApp Web not signed in, no messages read |

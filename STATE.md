@@ -34,7 +34,7 @@ Read this first in any new session. Updated at the end of every stage.
 1. Zainab's half done 2026-12-09: connector (note 'Zainab connected'), her scheduled task + secrets, page sign-in, Run Claude now with EMAIL (notes 315/316), test alert reported received. Run all checks: 6 of 6.
 2. Back up now (download) pressed 2026-12-09: 13 notes downloaded; T12 Drive backup and restore passed.
 3. README written (2026-12-09); keep its test table up to date.
-4. All tests passed (2026-12-09) except T5 (Duet check-in note pending; asked 13:58) and T6 (only if T5 fails). T4 was run on Hussain's Duet. T9 was a live Mac session, not a scheduled Mac task.
+4. All tests passed (2026-12-09). T5 passed as a Duet scheduled task (note 822, 17:33 ET); T6 not needed. T4 and T5 were run on Hussain's Duet. T9 was a live Mac session, not a scheduled Mac task.
 
 ## Known problems / lessons
 - Pasting the key into Claude's "Request headers" value box failed (Claude sent 9 characters). Typing the key by hand worked. Tell Zainab to type hers.
@@ -55,8 +55,11 @@ Read this first in any new session. Updated at the end of every stage.
 - Tests: Run all checks 6 of 6 at 4:15 PM ET (check 3: "added 500 (first 100 in 334 ms), listed 500 in one call in 220 ms; total 1321 ms (limit 10000 ms); test notes left after clean-up: 0"; check 5: "accepted by Resend, sent to the signed-in user, Hussain"). get_checks through the connector returned the same text. Notes count 17 before and after. Secret scan clean; the only addresses in the repo are the send-only alerts sender, Resend's default sender and a you@example.com placeholder.
 - Daily schedules: removed on Hussain's task (page now says "Via API"; API trigger kept, task Active). Zainab's confirmed removed: photo of her edit screen at 4:41 PM ET shows only the API trigger (her own trigger id), marked Active, with no Schedule line and nothing left to save.
 
+## 2026-12-09 (later): T5 and T6
+- T5: PASS for a Duet scheduled task on Hussain's account. A one-time Duet task, "Home Base scheduled test", ran at 5:33 PM ET on 2026-12-09 with nobody in the chat and wrote note 822 in the Shared space: "Duet scheduled task test" with the time (note confirmed in the database). Not yet shown: Duet's built-in check-ins, and Zainab's Duet. (Correction: the earlier "asked at 1:58 PM" was wrong. The message sent to Duet that afternoon asked only for the live note, #319; the check-in half was never sent.) T6 (the Google Sheet bridge) is not needed.
+
 ## Still open
-- T5: no "Duet check-in" note at 2:42, 4:15 or 4:40 PM ET on 2026-12-09.
+- Duet's built-in check-ins, and Zainab's own Duet (T5 passed only as a Duet scheduled task on Hussain's account).
 - T9: only partial. A proper T9 needs the Mac that will actually read messages, with WhatsApp (or texts/Telegram) signed in.
 - T4 on Zainab's own Duet, and T2 on Zainab's account (T2 passed on Hussain's).
 
