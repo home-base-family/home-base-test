@@ -225,14 +225,17 @@ $("btn-run-claude").onclick = async () => {
   setStatus("run-status", "Run status: sending request...");
   const out = await callFn("fire", { text: $("run-text").value.trim() });
   $("btn-run-claude").disabled = false;
-  if (out.locked) return setStatus("run-status", "Run status: refused - " + out.error, "bad");
-  if (!out.ok) return setStatus("run-status", "Run status: failed - " + out.error, "bad");
+  if (out.locked || !out.ok) {
+    holdRunMessageUntil = Date.now() + 15000; // keep the refusal visible for 15 seconds
+    return setStatus("run-status", "Run status: " + (out.locked ? "refused - " : "failed - ") + out.error, "bad");
+  }
   $("run-text").value = "";
   refreshRun();
 };
 
+let holdRunMessageUntil = 0;
 async function refreshRun() {
-  if (!me) return;
+  if (!me || Date.now() < holdRunMessageUntil) return;
   const [fl, done] = await Promise.all([
     sb.from("fire_log").select("fired_at, ok, detail, session_url").eq("person", me).order("fired_at", { ascending: false }).limit(1),
     sb.from("notes").select("created_at").eq("author", "Claude routine").order("created_at", { ascending: false }).limit(1),

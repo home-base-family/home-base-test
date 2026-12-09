@@ -16,7 +16,9 @@ Read this first in any new session. Updated at the end of every stage.
 - Edge Function secrets: `MCP_KEY_HUSSAIN`, `MCP_KEY_ZAINAB` (20 characters each), `RESEND_API_KEY`; all kept in 1Password.
 - Allow-list rows (in the database only): hussain and zainab, one Gmail address each.
 - Resend account (free, Hussain's). No verified domain, so alerts can only go to Hussain's own Gmail.
-- `index.html`: the page (not yet hosted). Uses the project URL and the publishable key, both public by design.
+- GitHub organization `home-base-family` (owner: hussaink-lab; Zainab not invited yet), public repo `home-base-test`, files uploaded through the web (no git push; local history stays private).
+- The page, live on GitHub Pages: https://home-base-family.github.io/home-base-test/ (Supabase Site URL and redirect URL set to it).
+- `index.html`: the page. Uses the project URL and the publishable key, both public by design.
 - Hussain's claude.ai custom connector "Home Base Test" with header `x-api-key`.
 
 ## What works (checked)
@@ -24,15 +26,15 @@ Read this first in any new session. Updated at the end of every stage.
 - Layer 2: no key -> 401, GET -> 405, foreign Origin -> 403.
 - Layer 3: `alert`, `fire`, `selfcheck` refuse calls without a sign-in (401).
 - Sign-in lock: a stranger address gets 403 "This address is not allowed to sign in to Home Base Test."
+- Page, signed in as Hussain (2026-12-09): add note, tabs, Run all checks. Checks 1-5 pass (100 added + 500 listed in 809 ms; alert accepted by Resend). Check 6 fails until the routine URLs and tokens are set.
+- Run Claude now (Hussain, 2026-12-09): cloud scheduled task "Home Base Test run" (daily 14:36 + API trigger; only Gmail and Home Base Test connectors; no repository). Secrets ROUTINE_URL_HUSSAIN / ROUTINE_TOKEN_HUSSAIN set. T3 passed: press -> note by 'Claude routine' repeating the text ~6 s later, page showed done. T10 passed: 'EMAIL test' -> note 'newest email read' with no email content. 60-second lock passed (second press refused, no second run).
 - T1 (partial, Hussain): claude.ai chat called ping and add_note; note #1 "Hussain connected" in space hussain, verified in the database.
 
 ## What is next
-1. GitHub organization (both owners), public repo, GitHub Pages.
-2. Supabase Auth Site URL / redirect URLs = the Pages address.
-3. Routines (cloud scheduled tasks) for each person + API trigger tokens into secrets.
-4. Test the page signed in (notes, backup, alert, checks).
-5. README, then run all checks.
-6. Zainab: alerts to her address need a verified domain in Resend (not set up).
+1. Zainab's half: her connector key, her own scheduled task + token (ROUTINE_URL_ZAINAB / ROUTINE_TOKEN_ZAINAB), sign in once. Check 6 stays red until then.
+2. Back up now (download) not yet pressed.
+3. README, then run all checks.
+4. Zainab: alerts to her address need a verified domain in Resend (not set up).
 
 ## Known problems / lessons
 - Pasting the key into Claude's "Request headers" value box failed (Claude sent 9 characters). Typing the key by hand worked. Tell Zainab to type hers.
@@ -40,3 +42,5 @@ Read this first in any new session. Updated at the end of every stage.
 - The `mcp` function logs refused attempts with lengths and a "key_kind" only, never key values.
 - Pasting into Resend/Supabase fields works; only Claude's connector box failed.
 - Code is pasted into the Supabase dashboard editor (no CLI on this Mac). After pasting, compare the SHA-256 of the editor text with the local file.
+- Upload to GitHub: the web upload page accepts a folder path in the URL (/upload/main/<folder>), so no git credentials are needed. After uploading, compare each raw.githubusercontent.com file hash with the local file.
+- Build pack says Supabase and GitHub should sit under a shared family email; the v2 notes changed GitHub to an organization owned by both. Supabase is under Hussain's login: invite Zainab as an owner of the Supabase organization.
