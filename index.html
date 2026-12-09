@@ -281,7 +281,7 @@ $("btn-alert").onclick = async () => {
   setStatus("alert-status", "Alert status: sending...");
   const out = await callFn("alert");
   $("btn-alert").disabled = false;
-  if (out.ok) setStatus("alert-status", "Alert status: sent to " + out.to + " at " + when(out.sent_at), "ok");
+  if (out.ok) setStatus("alert-status", "Alert status: sent to the signed-in user, " + out.to_person + ", at " + when(out.sent_at), "ok");
   else setStatus("alert-status", "Alert status: failed - " + out.error, "bad");
 };
 
