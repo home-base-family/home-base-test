@@ -33,7 +33,7 @@ Read this first in any new session. Updated at the end of every stage.
 ## What is next
 1. Zainab's half: her connector key, her own scheduled task + token (ROUTINE_URL_ZAINAB / ROUTINE_TOKEN_ZAINAB), sign in once. Check 6 stays red until then.
 2. Back up now (download) not yet pressed.
-3. README, then run all checks.
+3. README written (2026-12-09); keep its test table up to date.
 4. Zainab: alerts to her address need a verified domain in Resend (not set up).
 
 ## Known problems / lessons
