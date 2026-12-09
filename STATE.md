@@ -15,7 +15,7 @@ Read this first in any new session. Updated at the end of every stage.
 - Edge Functions `alert`, `fire`, `selfcheck` (layer 3), deployed from the dashboard editor, "Verify JWT" OFF; each checks the sign-in and the allow-list itself. Editor text matches the repo files (SHA-256 checked).
 - Edge Function secrets: `MCP_KEY_HUSSAIN`, `MCP_KEY_ZAINAB` (20 characters each), `RESEND_API_KEY`; all kept in 1Password.
 - Allow-list rows (in the database only): hussain and zainab, one Gmail address each.
-- Resend account (free, Hussain's). No verified domain, so alerts can only go to Hussain's own Gmail.
+- Resend account (free, Hussain's). Domain hussainkamani.com verified 2026-12-09 (Bluehost DNS: CNAME send, CNAME rsend, TXT resend._domainkey; DMARC not added). Secret ALERT_FROM = Home Base Test <alerts@hussainkamani.com>.
 - GitHub organization `home-base-family` (owner: hussaink-lab; Zainab not invited yet), public repo `home-base-test`, files uploaded through the web (no git push; local history stays private).
 - The page, live on GitHub Pages: https://home-base-family.github.io/home-base-test/ (Supabase Site URL and redirect URL set to it).
 - `index.html`: the page. Uses the project URL and the publishable key, both public by design.
@@ -34,7 +34,7 @@ Read this first in any new session. Updated at the end of every stage.
 1. Zainab's half: her connector key, her own scheduled task + token (ROUTINE_URL_ZAINAB / ROUTINE_TOKEN_ZAINAB), sign in once. Check 6 stays red until then.
 2. Back up now (download) not yet pressed.
 3. README written (2026-12-09); keep its test table up to date.
-4. Zainab: alerts to her address need a verified domain in Resend (not set up).
+4. Zainab: confirm her test alert arrives (T13).
 
 ## Known problems / lessons
 - Pasting the key into Claude's "Request headers" value box failed (Claude sent 9 characters). Typing the key by hand worked. Tell Zainab to type hers.

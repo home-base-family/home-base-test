@@ -94,6 +94,7 @@ Hussain can open this page for you, or invite you to the Supabase organization s
 6. **Secrets.** Go to **Edge Functions > Secrets**. Paste each value from 1Password and never type one into a chat.
    - `MCP_KEY_HUSSAIN`, `MCP_KEY_ZAINAB`: one connector key per person, 20 or more letters and numbers (1Password's generator).
    - `RESEND_API_KEY`: from resend.com > API keys (Sending access).
+   - `ALERT_FROM`: `Home Base Test <alerts@hussainkamani.com>` (not secret; only works once the domain is verified in Resend).
    - `ROUTINE_URL_HUSSAIN`, `ROUTINE_TOKEN_HUSSAIN`, `ROUTINE_URL_ZAINAB`, `ROUTINE_TOKEN_ZAINAB`: from each person's scheduled task (see step 3 of "For the second person").
 7. **GitHub.** Create a free organization `home-base-family` and a **public** repository `home-base-test`, and upload these files. Then go to **Settings > Pages > Deploy from a branch > main / (root) > Save**.
 8. **Sign-in links.** In Supabase go to **Authentication > URL Configuration**:
@@ -114,7 +115,7 @@ The page uses the project address and the **publishable** key. Both are meant to
 
 **A run token (ROUTINE_TOKEN_…):** open your task at claude.ai/code/routines, regenerate the API token, save it in 1Password, and replace `ROUTINE_TOKEN_<NAME>` in Supabase Secrets.
 
-**The Resend key:** at resend.com > API keys, create a new key and delete the old one. Then replace `RESEND_API_KEY` in Supabase Secrets.
+**The Resend key:** at resend.com > Domains, check hussainkamani.com is still Verified. Then at resend.com > API keys, create a new key and delete the old one. Then replace `RESEND_API_KEY` in Supabase Secrets.
 
 ---
 
@@ -146,13 +147,13 @@ Do these in order. Each one is permanent.
 | T10 | A button run uses Gmail and the connector | A note "newest email read", no content | Passed for Hussain |
 | T11 | 100 added and 500 listed through the connector | Both in one call each | Passed inside Run all checks (under 1 second) |
 | T12 | Backup to Google Drive, restore, counts match | Counts match | Export/restore counts match inside Run all checks; the Drive step is not tested |
-| T13 | The app emails without Claude | The alert is in the inbox | Passed for Hussain. See the known limit below for Zainab |
+| T13 | The app emails without Claude | The alert is in the inbox | Passed for Hussain. Domain verified so Zainab's will send too; she confirms it arrives |
 
 ---
 
 ## Known limits
 
-- **Alerts only reach Hussain for now.** Resend's free account, without a verified web domain, sends only to the account owner's address. Zainab's **Send me a test alert** (and check 5 when she runs the checks) will fail until a domain is verified in Resend.
+- **Alerts** are sent through Resend from `alerts@hussainkamani.com`. That address only sends; it has no inbox and no login. The domain was verified in Resend on 2026-12-09 using 3 DNS records at Bluehost (`send`, `rsend`, `resend._domainkey`). Your website and existing mail settings were not changed. If the domain is ever retired, delete the `ALERT_FROM` secret in Supabase and alerts will again reach only Hussain.
 - **Sign-in emails:** at most 2 per hour (Supabase's built-in email).
 - **Run Claude now:** one press per person per minute. Claude allows about 30 runs per hour per task.
 - **Supabase pauses** a free project after about 7 days without use. Open the Supabase dashboard and click **Restore** if the page stops working.
