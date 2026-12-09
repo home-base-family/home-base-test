@@ -88,19 +88,35 @@ Deno.serve(async (req) => {
     return { passed: !!r.server_time, detail: "server time " + r.server_time + ", key recognised as " + r.you_are };
   }));
 
-  // 3. Add 100 notes in one call and list 500, timed; then delete them
+  // 3. Through the connector: add 500 notes (first 100 in one timed call, the rest in calls of up to 200),
+  //    then list 500 in ONE call. Pass only if 500 were added, at least 500 came back, it took under
+  //    10 seconds, and every 'self-check' note was deleted afterwards.
   results.push(await timed("3 add 100 and list 500", async () => {
+    const make = (start: number, n: number) =>
+      Array.from({ length: n }, (_, i) => ({ author: "self-check", space: "shared", body: "self-check bulk note " + (start + i + 1) }));
+    let added = 0, firstMs = 0, listMs = 0, listed = 0, totalMs = 0;
     try {
-      const notes = Array.from({ length: 100 }, (_, i) => ({ author: "self-check", space: "shared", body: "self-check bulk note " + (i + 1) }));
       const t0 = Date.now();
-      const added = await mcp(person, "add_notes", { notes });
-      const listed = await mcp(person, "list_notes", { limit: 500 });
-      const ms = Date.now() - t0;
-      const passed = added.added === 100 && listed.count >= 100 && ms < 10000;
-      return { passed, detail: "added " + added.added + ", listed " + listed.count + " in " + ms + " ms (limit 10000 ms)" };
+      added += (await mcp(person, "add_notes", { notes: make(0, 100) })).added;
+      firstMs = Date.now() - t0;
+      for (let start = 100; start < 500; start += 200) {
+        added += (await mcp(person, "add_notes", { notes: make(start, Math.min(200, 500 - start)) })).added;
+      }
+      const t1 = Date.now();
+      listed = (await mcp(person, "list_notes", { limit: 500 })).count;
+      listMs = Date.now() - t1;
+      totalMs = Date.now() - t0;
     } finally {
       await db.from("notes").delete().eq("author", "self-check");
     }
+    const left = await db.from("notes").select("id", { count: "exact", head: true }).eq("author", "self-check");
+    const leftCount = left.error ? -1 : (left.count ?? -1);
+    const passed = added === 500 && listed >= 500 && totalMs < 10000 && leftCount === 0;
+    return {
+      passed,
+      detail: "added " + added + " (first 100 in " + firstMs + " ms), listed " + listed + " in one call in " + listMs +
+        " ms; total " + totalMs + " ms (limit 10000 ms); test notes left after clean-up: " + (leftCount < 0 ? "could not count" : leftCount),
+    };
   }));
 
   // 4. export_all then import_notes; counts match
@@ -119,7 +135,7 @@ Deno.serve(async (req) => {
       body: "{}",
     });
     const out = await res.json().catch(() => ({}));
-    return { passed: !!out.ok, detail: out.ok ? "accepted by Resend, sent to " + out.to + " (id " + out.id + ")" : String(out.error ?? ("HTTP " + res.status)) };
+    return { passed: !!out.ok, detail: out.ok ? "accepted by Resend, sent to the signed-in user, " + out.to_person : String(out.error ?? ("HTTP " + res.status)) };
   }));
 
   // 6. Fire URL and token are present as secrets (does NOT fire a run)
@@ -136,6 +152,9 @@ Deno.serve(async (req) => {
     }
     return { passed: all, detail: parts.join("; ") + " (no run was fired)" };
   }));
+
+  // Never save an email address in a check result, even inside an error message.
+  for (const r of results) r.detail = r.detail.replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, "[address removed]");
 
   const ran_at = new Date().toISOString();
   await db.from("checks").insert(results.map((r) => ({ ran_at, name: r.name, passed: r.passed, detail: r.detail, ms: r.ms })));
