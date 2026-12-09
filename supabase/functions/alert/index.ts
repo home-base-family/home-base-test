@@ -52,8 +52,10 @@ Deno.serve(async (req) => {
   });
   const out = await res.json().catch(() => ({}));
   if (!res.ok) {
-    const msg = String(out?.message ?? out?.error ?? ("HTTP " + res.status)).slice(0, 300);
+    const msg = String(out?.message ?? out?.error ?? ("HTTP " + res.status)).slice(0, 300)
+      .replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, "[address removed]");
     return json({ ok: false, error: "Email service refused: " + msg }, 502);
   }
-  return json({ ok: true, id: out.id, to: me.email, sent_at: new Date().toISOString() });
+  // Reply with the person's name only: no address and no message id.
+  return json({ ok: true, to_person: name, sent_at: new Date().toISOString() });
 });
