@@ -53,7 +53,7 @@ Read this first in any new session. Updated at the end of every stage.
 - Clean-up: deleted the 3 old check-5 rows that held an address (ids 5, 11, 17) in the SQL editor. 0 'self-check' notes left.
 - Deployed `alert` (b17656128d8d) and `selfcheck` (b4e1868b9a05) through the dashboard editor, hashes checked before and after; Verify JWT still OFF on both.
 - Tests: Run all checks 6 of 6 at 4:15 PM ET (check 3: "added 500 (first 100 in 334 ms), listed 500 in one call in 220 ms; total 1321 ms (limit 10000 ms); test notes left after clean-up: 0"; check 5: "accepted by Resend, sent to the signed-in user, Hussain"). get_checks through the connector returned the same text. Notes count 17 before and after. Secret scan clean; the only addresses in the repo are the send-only alerts sender, Resend's default sender and a you@example.com placeholder.
-- Daily schedules: removed on Hussain's task (page now says "Via API"; API trigger kept, task Active). Zainab's reported removed by Hussain; not seen by Claude.
+- Daily schedules: removed on Hussain's task (page now says "Via API"; API trigger kept, task Active). Zainab's confirmed removed: photo of her edit screen at 4:41 PM ET shows only the API trigger (her own trigger id), marked Active, with no Schedule line and nothing left to save.
 
 ## Still open
 - T5: no "Duet check-in" note at 2:42, 4:15 or 4:40 PM ET on 2026-12-09.
